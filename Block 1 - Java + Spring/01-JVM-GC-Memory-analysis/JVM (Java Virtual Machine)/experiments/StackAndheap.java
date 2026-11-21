@@ -1,3 +1,4 @@
+package experiments;
 public class StackAndheap {
     public static void main(String[] args) {
         // La variable local y el valor primitivo viven en el stack.

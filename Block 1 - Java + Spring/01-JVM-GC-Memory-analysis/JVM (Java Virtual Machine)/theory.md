@@ -22,3 +22,10 @@ Responsabilidades principales.
 1. **El *ClassLoader* y el subsistema de carga/enlace:** cuando el código necesita una clase aún no cargada, el *ClassLoader* la localiza y carga, se verifica el *bytecode* y se resuelven/enlazan sus estructuras para que sus metadatos queden listos en  *Metaspace* .
 1. **El *PC Register* de cada hilo:** lleva la cuenta de **qué instrucción exacta toca ejecutar a continuación** dentro de ese hilo (apuntando a la instrucción de *bytecode* actual o a la siguiente instrucción nativa si corre un método `native`).
 1. **El *Execution Engine* (Intérprete + Compiladores JIT):** toma la instrucción indicada por el *PC Register* y la ejecuta. Al principio el **intérprete** ejecuta el *bytecode* y recoge métricas/perfiles; cuando un método o bucle se vuelve "caliente", los compiladores **JIT (C1 / C2)** generan código máquina nativo y lo guardan en la **Code Cache** para acelerar futuras ejecuciones.
+
+<details>
+<summary>Ver diagrama de memoria de la JVM y el Garbage Collector</summary>
+
+![Esquema de memoria de la JVM y el Garbage Collector](./JVM_MEMORY_GC.png)
+
+</details>

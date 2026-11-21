@@ -32,3 +32,10 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 | **jcmd**                 | Ejecutar diagnósticos sobre la JVM.                     |
 | **Eclipse MAT**          | Analizar heap dumps e identificar referencias retenidas. |
 | **Java Flight Recorder** | Registrar y analizar el comportamiento y el rendimiento. |
+
+<details>
+<summary>Ver diagrama de memoria del heap y alcanzabilidad</summary>
+
+![Esquema de memoria del heap y objetos alcanzables](./assets/JVM%20Heap%20Memory.png)
+
+</details>
