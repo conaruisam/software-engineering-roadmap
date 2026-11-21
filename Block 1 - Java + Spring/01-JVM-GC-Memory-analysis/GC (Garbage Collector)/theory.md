@@ -1,17 +1,10 @@
 # Garbage Collector (GC)
 
+## 1. What is it?
+
 El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzables desde las raíces activas de la JVM.
 
-## Conceptos principales
-
-| Concepto             | Descripción                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| **GC Roots**   | Objetos desde los cuales se determina qué objetos siguen siendo alcanzables.              |
-| **Mark**       | Identifica y marca los objetos alcanzables.                                                |
-| **Sweep**      | Recupera la memoria ocupada por los objetos no alcanzables.                                |
-| **Compaction** | Reorganiza la memoria para eliminar fragmentación. No todos los recolectores la utilizan. |
-
-## Recolectores
+## 2. Internal Architecture
 
 > Importante: No todos los recolectores funcionan exactamente con el mismo algoritmo.
 
@@ -22,7 +15,29 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 | **G1 GC**       | JVM HotSpot (OpenJDK / Oracle) | Divide el heap en regiones y prioriza las que contienen más basura. | Equilibrio entre throughput y pausas predecibles. Es el predeterminado en muchas configuraciones actuales. |
 | **ZGC**         | JVM HotSpot (OpenJDK / Oracle) | Realiza la mayor parte del trabajo de forma concurrente.             | Latencia muy baja en heaps grandes.                                                                        |
 
-## Herramientas de diagnóstico
+## 3. How does it work?
+
+| Concepto             | Descripción                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| **GC Roots**   | Objetos desde los cuales se determina qué objetos siguen siendo alcanzables.              |
+| **Mark**       | Identifica y marca los objetos alcanzables.                                                |
+| **Sweep**      | Recupera la memoria ocupada por los objetos no alcanzables.                                |
+| **Compaction** | Reorganiza la memoria para eliminar fragmentación. No todos los recolectores la utilizan. |
+
+## 4. Practical examples
+
+<details>
+<summary>Ver diagrama de memoria del heap y alcanzabilidad</summary>
+
+![Esquema de memoria del heap y objetos alcanzables](./assets/JVM%20Heap%20Memory.png)
+
+</details>
+
+## 5. Configuration
+
+## 6. Common problems
+
+## 7. Troubleshooting
 
 | Herramienta                    | Utilidad                                                 |
 | ------------------------------ | -------------------------------------------------------- |
@@ -33,9 +48,15 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 | **Eclipse MAT**          | Analizar heap dumps e identificar referencias retenidas. |
 | **Java Flight Recorder** | Registrar y analizar el comportamiento y el rendimiento. |
 
-<details>
-<summary>Ver diagrama de memoria del heap y alcanzabilidad</summary>
+## 8. Performance considerations
 
-![Esquema de memoria del heap y objetos alcanzables](./assets/JVM%20Heap%20Memory.png)
+| Recolector            | Enfoque principal                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Serial GC**   | Simplicidad y heaps pequeños.                                                                             |
+| **Parallel GC** | Maximizar el throughput.                                                                                   |
+| **G1 GC**       | Equilibrio entre throughput y pausas predecibles. Es el predeterminado en muchas configuraciones actuales. |
+| **ZGC**         | Latencia muy baja en heaps grandes.                                                                        |
 
-</details>
+## 9. Interview questions
+
+## 10. References
