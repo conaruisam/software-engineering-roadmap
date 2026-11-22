@@ -2,12 +2,12 @@
 
 ## 1. What is it?
 
-Es la maquina virtual de Java que ejecuta el código compilado en bytecode. Sus funciones son:
+Es la máquina virtual de Java que ejecuta el código compilado en bytecode. Sus funciones son:
 
 - Gestionar hilos.
 - Cargar clases.
 - Gestionar memoria.
-- Ejecutar bytecode mediante interprente y compilación JIT (Just in time)
+- Ejecutar bytecode mediante intérprete y compilación JIT (Just in time)
 - Ejecutar GC (Garbage collector)
 
 ## 2. Internal Architecture
@@ -15,7 +15,7 @@ Es la maquina virtual de Java que ejecuta el código compilado en bytecode. Sus 
 - Heap. Memoria compartida entre hilos, almacena objetos y arrays.
 - Java stack. Una por hilo, contiene frames de ejecución.
 - PC Register. Registra la posición de ejecución de cada hilo
-- Metaspace. Almacena metadatos de clases. Catálogo estructural y de código bytecode de las clases cargadas, NO unicamente el bytecode.
+- Metaspace. Almacena metadatos de clases. Catálogo estructural y de código bytecode de las clases cargadas, NO únicamente el bytecode.
 - Native method stack. Soporta la ejecución de métodos nativos. (Funciones escritas en otros lenguajes, normalmente C, C++, lenguajes de más bajo nivel...)
 
 ## 3. How does it work?
