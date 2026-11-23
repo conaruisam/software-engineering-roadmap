@@ -1,3 +1,0 @@
--- Para lanzar mi bbdd esto.
-
-docker run -d --name postgresIsam -p 5432:5432 -e POSTGRES_USER=isam -e POSTGRES_PASSWORD=password -e POSTGRES_DB=myisamdb postgres:12.19
