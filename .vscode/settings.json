@@ -1,3 +1,8 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.project.sourcePaths": [
+        "Block 1 - Java + Spring/01-JVM-GC-Memory-analysis/JVM (Java Virtual Machine)",
+        "Block 1 - Java + Spring/02- Spring MVC/app/demo/src/main/java/com/hotel"
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
 }
