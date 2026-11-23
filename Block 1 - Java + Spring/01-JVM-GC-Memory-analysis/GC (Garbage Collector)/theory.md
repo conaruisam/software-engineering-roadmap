@@ -67,8 +67,28 @@ No todos los recolectores utilizan estos términos de la misma manera
 | **Mark**       | Identifica y marca los objetos alcanzables.                                                |
 | **Sweep**      | Recupera la memoria ocupada por los objetos no alcanzables.                                |
 | **Compaction** | Reorganiza la memoria para eliminar fragmentación. No todos los recolectores la utilizan. |
+## 4. Ejemplos de GC
 
-## 4. Practical examples
+# G1 GC (Garbage First)
+Divide el heap en regiones y prioriza aquellas con mayor cantidad de memoria recuperable.
+
+Características:
+- Divide el heap en regiones.
+- Identifica regiones Young y Old.
+- Realiza evacuaciones de objetos vivos.
+- Utiliza marcado concurrente para identificar objetos vivos en el heap.
+- Tiene fases STW y fases concurrentes.
+
+# ZGC 
+Diseñado para conseguir pausas muy reducidas, incluso con heaps grandes, realizando la mayor parte del trabajo de manera concurrente
+
+Características:
+- Utiliza técnicas de marcado y reubicación concurrentes.
+- Emplea load barriers y mecanismos de referencias coloreadas.
+- Reduce considerablemente el tiempo de las pausas STW.
+- Existe ZGC generacional desde JDK 21.
+
+## 5. Practical examples
 
 <details>
 <summary>Ver diagrama de memoria del heap y alcanzabilidad</summary>
@@ -77,15 +97,11 @@ No todos los recolectores utilizan estos términos de la misma manera
 
 </details>
 
-## 5. Configuration
+## 7. Configuration
 
-## 6. Common problems
+## 8. Common problems
 
-## STW (Stop-the-World)
-
-Durante determinadas fases del GC, los hilos tienen que detenerse para permitir que trabaje de forma segura. Esto no significa que todos los tipos de GC lo hagan de la misma manera, pero si ocurre puede experimentar la aplicación un aumento de latencia en sus peticiones.
-
-## 7. Troubleshooting
+## 9. Troubleshooting
 
 
 
@@ -98,7 +114,7 @@ Durante determinadas fases del GC, los hilos tienen que detenerse para permitir 
 | **Eclipse MAT**          | Analizar heap dumps e identificar referencias retenidas. |
 | **Java Flight Recorder** | Registrar y analizar el comportamiento y el rendimiento. |
 
-## 8. Performance considerations
+## 10. Performance considerations
 
 | Recolector            | Enfoque principal                                                                                          |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -107,6 +123,14 @@ Durante determinadas fases del GC, los hilos tienen que detenerse para permitir 
 | **G1 GC**       | Equilibrio entre throughput y pausas predecibles. Es el predeterminado en muchas configuraciones actuales. |
 | **ZGC**         | Latencia muy baja en heaps grandes.                                                                        |
 
-## 9. Interview questions
+## STW (Stop-the-World) VS Concurrente
 
-## 10. References
+Durante determinadas fases del GC, los hilos tienen que detenerse para permitir que trabaje de forma segura. Esto no significa que todos los tipos de GC lo hagan de la misma manera, pero si ocurre puede experimentar la aplicación un aumento de latencia en sus peticiones.
+
+Puede sino trabajar de manera concurrente y estar constantemente 
+
+## 11. Interview questions
+
+## 12. References
+
+https://adictosaltrabajo.com/2015/06/02/garbage-collector/
