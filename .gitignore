@@ -1,4 +1,4 @@
 # JVM diagnostic files
 *.hprof
 *.heapdump
-*/target/*
+**/target/
