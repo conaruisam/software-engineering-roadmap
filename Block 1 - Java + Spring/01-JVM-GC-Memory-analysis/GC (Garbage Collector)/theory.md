@@ -17,6 +17,50 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 
 ## 3. How does it work?
 
+La idea fundamental es que la mayoría de los objetos Java tienen una vida muy corta.
+
+El Garbage Collector, tiene así varios bloques en memoria:
+
+**Young Generation.**
+
+- Es el espacio donde se crean los objetos en memoria.
+
+  - Eden. En concreto es donde pasan por primera vez.
+  - Survivors. S0 y S1, espacios aalternativos que sobreviven a la recolección.
+- Old Generation
+
+  - Si una variable sobrevive lo suficiente a la recolección, según el GC que esté actuando, la meterá en la Old generation, es decir, que será más accesible
+
+![Esquema de memoria del heap y objetos alcanzables](<./assets/HOW%20GC%20Works_2.png>)
+
+## Ciclo de vida de un objeto
+
+1. Creación del objeto
+
+   Se asigna memoria, normalmente en Eden.
+2. Eden necesita espacio
+
+   El GC ejecuta una recolección de objetos jóvenes.
+3. Identificación de objetos vivos
+
+   Analiza qué objetos siguen siendo alcanzables desde las raíces de GC.
+4. Supervivencia
+
+   Los objetos vivos se copian a una región Survivor o se promocionan a Old Generation, según el recolector y sus criterios.
+5. Repetición
+
+   En posteriores recolecciones pueden seguir sobreviviendo, cambiar de región o promocionarse.
+
+## Minor GC, Major GC y Full GC.
+
+Aquí hay una distinción que debes conocer para entrevistas.
+Término	Significado habitual
+Minor GC	Recolección de la generación joven.
+Major GC	Suele referirse a recolección de Old Generation, pero su uso varía.
+Full GC	Recolección de mayor alcance del heap, habitualmente incluyendo ambas generaciones y pudiendo implicar otras operaciones.
+
+No todos los recolectores utilizan estos términos de la misma manera
+
 | Concepto             | Descripción                                                                               |
 | -------------------- | ------------------------------------------------------------------------------------------ |
 | **GC Roots**   | Objetos desde los cuales se determina qué objetos siguen siendo alcanzables.              |
@@ -29,7 +73,7 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 <details>
 <summary>Ver diagrama de memoria del heap y alcanzabilidad</summary>
 
-![Esquema de memoria del heap y objetos alcanzables](./assets/JVM%20Heap%20Memory.png)
+![Esquema de memoria del heap y objetos alcanzables](<./assets/JVM%20Heap%20Memory.png>)
 
 </details>
 
@@ -37,7 +81,13 @@ El Garbage Collector recupera memoria eliminando objetos que ya no son alcanzabl
 
 ## 6. Common problems
 
+## STW (Stop-the-World)
+
+Durante determinadas fases del GC, los hilos tienen que detenerse para permitir que trabaje de forma segura. Esto no significa que todos los tipos de GC lo hagan de la misma manera, pero si ocurre puede experimentar la aplicación un aumento de latencia en sus peticiones.
+
 ## 7. Troubleshooting
+
+
 
 | Herramienta                    | Utilidad                                                 |
 | ------------------------------ | -------------------------------------------------------- |
