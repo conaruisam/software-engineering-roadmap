@@ -12,7 +12,7 @@ Las cinco clases con más instancias observadas son:
 | java.lang.String | 33,428 |
 | java.util.HashMap$Node | 14,354 |
 | java.lang.Object[] | 12,134 |
-| java.util.concurrent.ConcurrentHashMap$Node | Pendiente de indicar |
+| java.util.concurrent.ConcurrentHashMap$Node | 11,203 |
 
 ## 2. Dominator Tree
 
