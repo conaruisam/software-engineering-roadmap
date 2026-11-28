@@ -9,50 +9,11 @@ Un **bean** es un objeto cuya creación y ciclo de vida administra el contenedor
 3. **Creación e inyección.** Al iniciar el contexto, Spring crea los singleton no perezosos. Para inyección por constructor, resuelve y crea primero las dependencias necesarias y luego invoca el constructor del bean. Después completa la inyección por setter o campo, si se usa. Por eso el orden sigue las dependencias, no una secuencia arbitraria.
 4. **Callbacks `Aware` (si aplican).** Spring puede proporcionar información del contenedor a interfaces como `BeanNameAware` o `ApplicationContextAware`.
 5. **Inicialización.** Se ejecutan los `BeanPostProcessor` antes de la inicialización, los métodos `@PostConstruct`, `InitializingBean.afterPropertiesSet()` y el método de inicialización configurado con `@Bean(initMethod = "...")`, si existen.
-6. **Postprocesamiento después de la inicialización.** Se ejecutan los `BeanPostProcessor` después de los callbacks de inicialización. Algunos pueden envolver el bean en un proxy, por ejemplo, para aplicar `@Transactional`. Si eso ocurre, Spring expone el proxy como referencia del bean; el objeto original queda detrás de él. No todos los beans necesitan ni reciben un proxy.
+6. **Postprocesamiento después de la inicialización.** Se ejecutan los `BeanPostProcessor` después de los callbacks de inicialización. Algunos pueden envolver el bean en un proxy; si ocurre, Spring expone ese proxy como referencia del bean. No todos los beans reciben uno. Para más información, consulta [Proxies en Spring](./Proxies.md).
 7. **Uso.** Otros componentes obtienen la referencia administrada por Spring. Si es un proxy, las llamadas pasan por él antes de llegar al objeto original.
 8. **Destrucción.** Al cerrar el contexto, Spring ejecuta los callbacks de destrucción de los singleton, como `@PreDestroy`, `DisposableBean.destroy()` y el método configurado con `destroyMethod`.
 
 Los pasos opcionales solo ocurren si el bean usa esos mecanismos. Beans independientes pueden inicializarse en distinto orden. Un bean `@Lazy` se crea cuando se solicita por primera vez, no necesariamente durante el arranque.
-
-## ¿Qué es un proxy?
-
-Un **proxy** es un objeto intermediario que representa al bean y puede ejecutar lógica adicional antes o después de delegar una llamada al objeto original. En el ciclo de vida de Spring, puede crearse durante el postprocesamiento posterior a la inicialización; si ocurre, el contexto entrega el proxy a los componentes que necesitan el bean.
-
-El proxy no abre una transacción durante el arranque: lo hace cuando se invoca un método transaccional a través de él. Para que `@Transactional` funcione, la aplicación debe tener habilitado el soporte de transacciones y un `TransactionManager` adecuado; Spring Boot suele configurarlo automáticamente cuando detecta la infraestructura necesaria.
-
-### Ejemplo de `@Transactional`
-
-```java
-import java.math.BigDecimal;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-class TransferService {
-    private final AccountRepository accountRepository;
-
-    TransferService(AccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
-
-    @Transactional
-    public void transfer(long fromId, long toId, BigDecimal amount) {
-        accountRepository.withdraw(fromId, amount);
-        accountRepository.deposit(toId, amount);
-    }
-}
-```
-
-Cuando otro bean invoca `transfer(...)`, el flujo simplificado es:
-
-1. La llamada llega al proxy de `TransferService`.
-2. El interceptor transaccional inicia una transacción (o se une a una ya existente).
-3. El proxy delega la llamada a `TransferService.transfer(...)`.
-4. Si el método termina correctamente, se confirma la transacción; si lanza una excepción que debe provocar rollback, se revierte.
-5. El resultado o la excepción vuelve al llamador.
-
-Por defecto, Spring revierte la transacción ante `RuntimeException` y `Error`, pero no ante excepciones comprobadas. Además, la llamada debe pasar por el proxy: una llamada de un método a otro método del mismo objeto (autoinvocación) no atraviesa el proxy y no activa por sí sola el comportamiento transaccional.
 
 ## Ejemplo: de su registro al cierre
 

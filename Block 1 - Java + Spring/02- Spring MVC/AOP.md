@@ -17,7 +17,7 @@ Spring AOP aplica habitualmente los aspectos mediante **proxies**. El proxy inte
 
 Para que el advice se ejecute, la llamada debe pasar por el proxy. Por eso, una autoinvocación —un método del bean que llama directamente a otro método del mismo bean— no activa por sí sola el comportamiento del proxy.
 
-En [el ciclo de vida de un bean](./bean-lifecycle.md#ejemplo-de-transactional) se muestra un ejemplo de `@Transactional` y el flujo de la llamada a través del proxy.
+Para ver el comportamiento de `@Transactional` y otros usos de proxies, consulta [Proxies en Spring](./Proxies.md).
 
 ## Ejemplo: medir la duración de los servicios
 
