@@ -6,14 +6,14 @@
 
 ## 📌 Vista general
 
-| Bloque | Tema | Duración | Objetivo principal |
-|:--|:--|:--|:--|
-| [1](#-bloque-1--java--spring-boot) | Java y Spring Boot | Semana 1 | Comprender el funcionamiento interno de JVM y Spring |
-| [2](#-bloque-2--persistencia-y-rendimiento) | Persistencia y rendimiento | Semanas 2-3 | Diagnosticar y optimizar consultas y acceso a datos |
-| [3](#-bloque-3--seguridad) | Seguridad | Semana 4 | Diseñar autenticación y autorización modernas |
-| [4](#-bloque-4--mensajería-y-sistemas-distribuidos) | Mensajería distribuida | Semanas 5-6 | Diseñar sistemas fiables basados en eventos |
-| [5](#-bloque-5--ingeniería-de-producción) | Ingeniería de producción | Semana 7 | Operar, observar y recuperar aplicaciones |
-| [6](#-bloque-6--entrevistas-senior) | Entrevistas senior | Semana 8 | Defender decisiones técnicas con criterio |
+| Bloque                                              | Tema                       | Duración   | Objetivo principal                                   |
+| :-------------------------------------------------- | :------------------------- | :---------- | :--------------------------------------------------- |
+| [1](#-bloque-1--java--spring-boot)                   | Java y Spring Boot         | Semana 1    | Comprender el funcionamiento interno de JVM y Spring |
+| [2](#-bloque-2--persistencia-y-rendimiento)          | Persistencia y rendimiento | Semanas 2-3 | Diagnosticar y optimizar consultas y acceso a datos  |
+| [3](#-bloque-3--seguridad)                           | Seguridad                  | Semana 4    | Diseñar autenticación y autorización modernas     |
+| [4](#-bloque-4--mensajería-y-sistemas-distribuidos) | Mensajería distribuida    | Semanas 5-6 | Diseñar sistemas fiables basados en eventos         |
+| [5](#-bloque-5--ingeniería-de-producción)          | Ingeniería de producción | Semana 7    | Operar, observar y recuperar aplicaciones            |
+| [6](#-bloque-6--entrevistas-senior)                  | Entrevistas senior         | Semana 8    | Defender decisiones técnicas con criterio           |
 
 **Duración estimada:** 8 semanas
 
@@ -21,7 +21,7 @@
 
 ## 🧭 Cómo usar este roadmap
 
-Este roadmap no pretende repetir fundamentos que ya están dominados, como POO, colecciones, Streams o excepciones. El objetivo es profundizar en el comportamiento real de las tecnologías y practicar la explicación técnica.
+Este roadmap no pretende repetir fundamentos que ya están dominados por mi parte, como POO, colecciones, Streams o excepciones. El objetivo es profundizar en el comportamiento real de las tecnologías y practicar la explicación técnica.
 
 Cada bloque debe combinar:
 
@@ -29,7 +29,6 @@ Cada bloque debe combinar:
 - [ ] Pruebas y experimentos locales
 - [ ] Ejercicios prácticos
 - [ ] Análisis de casos reales
-- [ ] Explicación oral de la solución
 
 ---
 
