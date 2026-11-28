@@ -22,4 +22,10 @@ class HelloControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("Hello World!"));
     }
+
+    @Test
+    void testInvalidNameReturnsBadRequest() throws Exception {
+        mockMvc.perform(get("/Juan"))
+                .andExpect(status().isBadRequest());
+    }
 }

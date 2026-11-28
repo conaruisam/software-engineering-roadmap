@@ -41,6 +41,8 @@ Es la máquina virtual de Java que ejecuta el código compilado en bytecode. Sus
 
 ## 6. Common problems
 
+- **StackOverflowError:** se produce cuando la pila de ejecución de un hilo se llena, normalmente por recursión infinita o excesiva, o por una cadena de llamadas demasiado profunda.
+
 ## 7. Troubleshooting
 
 ## 8. Performance considerations
