@@ -7,7 +7,7 @@ En este ejercicio generé un **heap dump** de una JVM en ejecución y lo abrí c
 Desde esta carpeta ejecuté `jcmd`, sustituyendo `7656` por el PID del proceso Java que se quiere analizar:
 
 ```shell
-jcmd 7656 GC.heap_dump heapdump.hprof
+jcmd 7232 GC.heap_dump C:\Users\super\heapdump.hprof
 ```
 
 El comando creó el archivo `heapdump.hprof` en la carpeta actual. `jcmd` confirmó que el volcado se había generado correctamente.

@@ -96,11 +96,11 @@ Este bloque tiene especial importancia para dominar las preguntas relacionadas c
 - N+1 queries
 - Locks, deadlocks y transacciones
 - Isolation levels
+- Cómo analizar una query lenta
+- Cómo interpretar un `EXPLAIN PLAN`
 
 ### Optimización de consultas e INSERT
 
-- Cómo analizar una query lenta
-- Cómo interpretar un `EXPLAIN PLAN`
 - Cómo optimizar una consulta sin añadir índices innecesarios
 - Batch INSERT y JDBC Batch
 - Commit y coste transaccional
