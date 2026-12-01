@@ -8,23 +8,27 @@ Su responsabilidad principal es recibir una petición HTTP, seleccionar el códi
 
 ## 2. Internal Architecture
 
-| Componente                     | Responsabilidad                                                                                         |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| **Cliente HTTP**         | Envía la petición y recibe la respuesta.                                                              |
-| **Tomcat**               | Servidor embebido que recibe la conexión, procesa HTTP y entrega la petición a un hilo de ejecución. |
-| **Servlet Filters**      | Ejecutan lógica transversal antes o después de la petición: seguridad, logging, CORS, etc.           |
-| **DispatcherServlet**    | Servlet frontal de Spring MVC que coordina el procesamiento de cada petición.                          |
-| **HandlerMapping**       | Determina qué controlador o handler debe atender la petición.                                         |
-| **HandlerAdapter**       | Invoca el handler seleccionado y adapta sus parámetros y resultado al formato esperado por Spring MVC. |
-| **Controller**           | Recibe los datos preparados por Spring y delega la lógica de negocio a los servicios.                  |
-| **Service**              | Contiene la lógica de negocio de la aplicación.                                                       |
-| **Repository**           | Accede a la capa de persistencia y a las fuentes de datos.                                              |
-| **HttpMessageConverter** | Convierte la representación HTTP, por ejemplo JSON, a objetos Java y viceversa.                        |
-| **Jackson**              | Biblioteca habitual utilizada por Spring para serializar y deserializar JSON.                           |
+| Componente                         | Responsabilidad                                                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Cliente HTTP**             | Envía la petición y recibe la respuesta.                                                                                         |
+| **Tomcat**                   | Servidor embebido que recibe la conexión, procesa HTTP y entrega la petición a un hilo de ejecución.                            |
+| **Servlet Filters**          | Ejecutan lógica transversal antes o después de la petición: seguridad, logging, CORS, etc.                                      |
+| **DispatcherServlet**        | Servlet frontal que orquesta el procesamiento de cada petición en Spring MVC, delegando tareas a sus componentes.                 |
+| **HandlerMapping**           | Determina qué controlador o handler debe atender la petición; no invoca el handler ni convierte el cuerpo HTTP.                  |
+| **HandlerAdapter**           | Invoca el handler seleccionado y coordina la resolución de sus argumentos y el procesamiento de su resultado.                     |
+| **Argument resolvers**       | Preparan los argumentos del método, por ejemplo `@PathVariable`, `@RequestParam` y `@RequestBody`.                          |
+| **Controller**               | Recibe los datos preparados por Spring y delega la lógica de negocio a los servicios.                                             |
+| **Service**                  | Contiene la lógica de negocio de la aplicación.                                                                                  |
+| **Repository**               | Accede a la capa de persistencia y a las fuentes de datos.                                                                         |
+| **HttpMessageConverter**     | Convierte el cuerpo HTTP a objetos Java y viceversa; se usa, por ejemplo, para leer `@RequestBody` y escribir `@ResponseBody`. |
+| **HandlerExceptionResolver** | Resuelve excepciones del procesamiento MVC y permite generar una respuesta HTTP de error.                                          |
+| **Jackson**                  | Biblioteca habitual utilizada por los convertidores de Spring para serializar y deserializar JSON.                                 |
 
 ## 3. How does it work?
 
-El ciclo de vida de una petición HTTP suele ser:
+El `DispatcherServlet` es quien **orquesta el flujo dentro de Spring MVC**: consulta los `HandlerMapping`, obtiene el `HandlerAdapter` adecuado y coordina la invocación del handler. No realiza por sí mismo todas las tareas; los resolutores de argumentos y los `HttpMessageConverter`, entre otros componentes, se encargan de responsabilidades concretas.
+
+El ciclo de una petición HTTP suele ser:
 
 ```http
 GET /users/123 HTTP/1.1
@@ -32,15 +36,34 @@ Host: localhost:8080
 Accept: application/json
 ```
 
-1. **El cliente HTTP envía la petición.** Incluye el método, la ruta, las cabeceras y, opcionalmente, el cuerpo.
-2. **Tomcat recibe la conexión.** Procesa el protocolo HTTP y asigna la petición a un hilo de su pool.
-3. **Los Servlet Filters se ejecutan.** Pueden rechazar la petición, modificarla o añadir información antes de continuar.
-4. **DispatcherServlet recibe la petición.** Actúa como punto de entrada central de Spring MVC.
-5. **HandlerMapping selecciona el handler.** Busca el método que coincide con la ruta, el método HTTP y las demás condiciones.
-6. **HandlerAdapter prepara e invoca el handler.** Convierte cabeceras, parámetros, variables de ruta y cuerpos HTTP en variables Java.
-7. **Controller -> Service -> Repository ejecuta la lógica.** El controlador delega la operación y puede consultar o modificar datos.
-8. **HttpMessageConverter convierte la respuesta.** Jackson serializa el objeto Java a JSON cuando corresponde.
-9. **Spring devuelve la respuesta HTTP.** Incluye código de estado, cabeceras y cuerpo.
+```text
+Cliente HTTP
+  -> Tomcat
+  -> Servlet Filters
+  -> DispatcherServlet (orquesta Spring MVC)
+       -> HandlerMapping (encuentra el handler)
+       -> HandlerAdapter (coordina su invocación)
+            -> Argument resolvers (preparan sus argumentos)
+                 -> HttpMessageConverter, si hay @RequestBody
+                      -> JSON recibido se deserializa a objeto Java
+            -> Controller -> Service -> Repository
+            -> HttpMessageConverter, si la respuesta requiere un cuerpo
+                 -> objeto Java se serializa a JSON
+       -> HandlerExceptionResolver, si ocurre una excepción que debe resolverse
+  -> Servlet Filters completan su procesamiento
+  -> Tomcat envía la respuesta HTTP
+```
+
+1. **El cliente envía la petición.** Incluye el método, la ruta, las cabeceras y, opcionalmente, el cuerpo.
+2. **Tomcat recibe la petición** y, en el modelo tradicional de Spring MVC, la procesa en un hilo de su pool.
+3. **Los Servlet Filters se ejecutan** antes de llegar al servlet. Pueden rechazar la petición, modificarla o añadir información.
+4. **El `DispatcherServlet` recibe la petición** y coordina el procesamiento MVC.
+5. **`HandlerMapping` encuentra el handler** que coincide con la ruta, el método HTTP y las demás condiciones. No llama al `HttpMessageConverter`.
+6. **El `HandlerAdapter` invoca el handler.** Los argument resolvers preparan sus parámetros: por ejemplo, convierten una variable de ruta como `"123"` a `Long`. Para un `@RequestBody`, un `HttpMessageConverter` lee el cuerpo y, si es JSON, normalmente Jackson lo deserializa a un objeto Java.
+7. **Se ejecuta la lógica de la aplicación.** El método del controlador puede delegar en un servicio y este en un repositorio.
+8. **Se procesa el resultado.** Si el controlador devuelve un cuerpo (por ejemplo, con `@RestController`), un `HttpMessageConverter` lo escribe en la respuesta; para JSON, normalmente Jackson serializa el objeto Java. En una petición `GET` sin cuerpo, no hace falta convertir un cuerpo de entrada, pero sí puede haber conversión al generar la respuesta.
+9. **Se resuelven las excepciones**, si las hay y existe un `HandlerExceptionResolver` aplicable. La respuesta final incluye el estado HTTP, las cabeceras y, cuando corresponda, el cuerpo.
+10. **La respuesta vuelve por los filtros** y Tomcat la envía al cliente.
 
 ## 4. Practical examples
 
