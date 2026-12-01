@@ -11,7 +11,7 @@
 | HTTP       | Latency            | Tiempo que tardan las peticiones          |
 | HTTP       | Error rate         | Proporción de peticiones fallidas        |
 
-# CASO 1 - Revisión PRO.
+# CASO 1 - Revisión PRO - Pool conexiones BD lleno.
 
 ![Metricas ejemplo](assets/metricas.png)
 
@@ -33,7 +33,7 @@ De primeras no, habría que analizar bien que está ocurriendo con un execution 
 **¿Cómo localizarías la causa real del problema?**
 Pues habiendo revisado todas estas metricas tienes un poco la causa del problema, está constantement el pool ocupado y hay conexiones pendientes, blanco y en botella
 
-# CASO 2 - Revisión PRO.
+# CASO 2 - Revisión PRO altos hilos de tomcat.
 
 ![Segundo error PRO.](assets/METRICAS_2.png)
 
@@ -63,7 +63,7 @@ Revisaría los informes, el consumo de CPU, si hay memory leak, los threads que 
 
 Compararla con la anterior, ver si se han añadido dependencias nuevas, hay bucles que se están realizando innecesarios o qué ha podido causar este problema.
 
-# CASO 3 - Revisión caso PRO.
+# CASO 3 - Revisión caso PRO - Alto uso del heap, GC frecuencia elevada..
 
 ![1795959179883](assets/METRICAS_3.png)
 
@@ -99,11 +99,9 @@ En qué gasta la CPU, allocation profiling: qué clases generan más objetos, al
 
 Revisar si realmente tiene sentido generar esos objetos temporales, y si es así porque no ese está utilizando.
 
-# CASO 4 - Revisión caso PRO.
+# CASO 4 - Revisión caso PRO - Alto consumo CPU.
 
-![1795962733781](assets/METRICAS_4.png)
-
-**Hipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
+![1795962733781](assets/METRICAS_4.png)**ipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
 
 Lo primero de todo, alarma el gasto de CPU, y el tamaño del heap.
 
@@ -130,3 +128,41 @@ VisualVM, me gusta un poco más para analizar los datos, ver qué está ocupando
 Depende de lo que ocurra, aquí viendo los datos no está del todo claro, pueden ser varias cosas.
 
 Si hay que atajar un método que está yendo demasiado lento o que está haciendo cosas innecesarias, o que se están rellenando listas de manera innecesaria.
+
+
+# CASO 6 - Revisión caso PRO - Alto consumo CPU.
+
+
+
+![1796164519575](assets/metricas_5.png)
+
+
+**¿Qué hipótesis planteas inicialmente?**
+
+Que el TOMCAT tenga 190 peticiones esperando, huele bastante mal.
+
+La CPU no parece tener problemas, 28%.
+
+Tiempo de respuesta 12 segundos..., hay 12 peticiones en el POOL de BD activas, lo cual no parece extraño, a priori.
+
+**¿Qué investigarías primero y por qué?**
+
+Creo que la cosa llama directamente a revisar los hilos de ejecución, no es normal tener 190 peticiones a la espera, revisaría si ocurre algún deadlock,
+
+que es la sensación que me da. Un deadlock es que un hilo está a la espera de otro y no avanza ninguno, básicamente.
+
+**¿Qué herramientas utilizarías?**
+
+Thread-dumps, con VisualVM mismo. O directamente con jcmd generar los informes.
+
+**¿Qué buscarías concretamente en los Thread Dumps?**
+
+Buscaría en qué estado se encuentran.
+
+**¿Cómo distinguirías un deadlock de otros bloqueos?**
+
+El propio thread dump te lo indica, si está bloqueado esperando la tarea de otro hilo, con BLOCKED.
+
+**¿Cómo solucionarías el problema y validarías la solución?**
+
+Revisaría si se ha subido algo a producción relacionado con compartir variables entre hilos, a ver si realmente están sincronizadas o no y si se puede cumplir la condición de manera más rapida.
