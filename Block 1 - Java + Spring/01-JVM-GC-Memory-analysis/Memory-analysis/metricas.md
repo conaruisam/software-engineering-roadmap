@@ -63,6 +63,11 @@ Revisaría los informes, el consumo de CPU, si hay memory leak, los threads que 
 
 Compararla con la anterior, ver si se han añadido dependencias nuevas, hay bucles que se están realizando innecesarios o qué ha podido causar este problema.
 
+
+# CASO 3 - Revisión caso PRO.
+
+
+
 ![1795959179883](assets/METRICAS_3.png)
 
 
@@ -97,3 +102,27 @@ En qué gasta la CPU, allocation profiling: qué clases generan más objetos, al
 **¿Qué solución plantearías si descubrieses que la aplicación genera enormes cantidades de objetos temporales?**
 
 Revisar si realmente tiene sentido generar esos objetos temporales, y si es así porque no ese está utilizando.
+
+
+
+# CASO 4 - Revisión caso PRO.
+
+![1795962733781](image/metricas/1795962733781.png)
+
+
+**Hipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
+
+Lo primero de todo, alarma el gasto de CPU, y el tamaño del heap.
+
+Lo segundo, el POOL de conexiones lo veo estable, y los hilos de TOMCAT también, a priori.
+
+El tiempo de respuesta quizás es algo a tener en cuenta, no es muy bajo.
+
+**Herramientas:** ¿Qué herramientas utilizarías y en qué orden?
+
+Generamos informe CPU-PROFILER, y heapdumps, por el gasto del heap y el tamaño.
+
+**Investigación:** ¿Qué información concreta buscarías para encontrar el origen?
+
+
+**Resolución:** ¿Cómo decidirías qué cambiar y cómo verificarías que la solución funciona?
