@@ -63,13 +63,9 @@ Revisaría los informes, el consumo de CPU, si hay memory leak, los threads que 
 
 Compararla con la anterior, ver si se han añadido dependencias nuevas, hay bucles que se están realizando innecesarios o qué ha podido causar este problema.
 
-
 # CASO 3 - Revisión caso PRO.
 
-
-
 ![1795959179883](assets/METRICAS_3.png)
-
 
 **¿Qué hipótesis plantearías inicialmente?**
 
@@ -87,7 +83,7 @@ También puede ser que realiza demasiadas alocamientos a objetos temporales la a
 
 **¿Qué métricas revisarías ahora?**
 
-Esta vez sí que sería necesario realizar varios heap-dump, revisar que ocupa tanto o que se va llenando y se va borrando. También un CPU-Profiler, para ver en qué está gastando, 
+Esta vez sí que sería necesario realizar varios heap-dump, revisar que ocupa tanto o que se va llenando y se va borrando. También un CPU-Profiler, para ver en qué está gastando,
 
 aunque viendo las métricas, lo más probable es que sea realocando la basura.
 
@@ -103,12 +99,9 @@ En qué gasta la CPU, allocation profiling: qué clases generan más objetos, al
 
 Revisar si realmente tiene sentido generar esos objetos temporales, y si es así porque no ese está utilizando.
 
-
-
 # CASO 4 - Revisión caso PRO.
 
-![1795962733781](image/metricas/1795962733781.png)
-
+![1795962733781](assets/METRICAS_4.png)
 
 **Hipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
 
@@ -120,9 +113,20 @@ El tiempo de respuesta quizás es algo a tener en cuenta, no es muy bajo.
 
 **Herramientas:** ¿Qué herramientas utilizarías y en qué orden?
 
-Generamos informe CPU-PROFILER, y heapdumps, por el gasto del heap y el tamaño.
+CPU - Profilers + JFR, para revisar en qué está gastando la memoria.
+
+Creo que por el heap elevado también revisaría logs de GC  y heapdumps
+
+GC Logs por supuesto.
 
 **Investigación:** ¿Qué información concreta buscarías para encontrar el origen?
 
+Con JMC (Java Mission Control), revisaría el methodProfiler a ver si somos capaz de encontrar si hay algun o algunos métodos que están consumiendo gran parte de la CPU, también revisar los GC allocators.
+
+VisualVM, me gusta un poco más para analizar los datos, ver qué está ocupando tanto en el heap y a qué colleciones hacen referencia.
 
 **Resolución:** ¿Cómo decidirías qué cambiar y cómo verificarías que la solución funciona?
+
+Depende de lo que ocurra, aquí viendo los datos no está del todo claro, pueden ser varias cosas.
+
+Si hay que atajar un método que está yendo demasiado lento o que está haciendo cosas innecesarias, o que se están rellenando listas de manera innecesaria.
