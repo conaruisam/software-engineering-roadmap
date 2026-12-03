@@ -1,8 +1,4 @@
-# Caso práctico 1: consulta lenta
-
-## Contexto
-
-La tabla `TRANSFERS` contiene 10 millones de registros:
+# Dada la siguiente tabla, voy a dar varios casos prácticos y resolverlos.
 
 ```sql
 CREATE TABLE TRANSFERS (
@@ -14,6 +10,12 @@ CREATE TABLE TRANSFERS (
 );
 ```
 
+# Caso práctico 1: consulta lenta
+
+## Contexto
+
+La tabla `TRANSFERS` contiene 10 millones de registros:
+
 Se ejecuta esta consulta:
 
 ```sql
@@ -22,13 +24,13 @@ FROM TRANSFERS
 WHERE CUSTOMER_ID = 12345;
 ```
 
-| Dato | Resultado |
-|---|---|
-| Tiempo de ejecución | 8 segundos |
-| Registros devueltos | 120 |
-| Plan de ejecución | `FULL TABLE SCAN` |
-| CPU | Normal |
-| Bloqueos relevantes | Ninguno |
+| Dato                 | Resultado           |
+| -------------------- | ------------------- |
+| Tiempo de ejecución | 8 segundos          |
+| Registros devueltos  | 120                 |
+| Plan de ejecución   | `FULL TABLE SCAN` |
+| CPU                  | Normal              |
+| Bloqueos relevantes  | Ninguno             |
 
 ## Reto
 
@@ -58,18 +60,21 @@ Como la consulta devuelve solo 120 filas de una tabla de 10 millones, crearía u
 # Caso práctico 2: índice sobre una columna con pocos valores
 
 ## Contexto
+
+```sql
 SELECT *
 FROM TRANSFERS
 WHERE STATUS = 'COMPLETED';
+```
 
 La tabla contiene 10 millones de registros:
 
-| Estado | Registros |
-|---|---:|
+| Estado        | Registros |
+| ------------- | --------: |
 | `COMPLETED` | 8.500.000 |
-| `PENDING` | 1.000.000 |
-| `REJECTED` | 400.000 |
-| `CANCELLED` | 100.000 |
+| `PENDING`   | 1.000.000 |
+| `REJECTED`  |   400.000 |
+| `CANCELLED` |   100.000 |
 
 El optimizador realiza un `FULL TABLE SCAN`.
 
@@ -112,11 +117,11 @@ WHERE STATUS = 'CANCELLED'
 
 ## Alternativas
 
-| Opción | Índice |
-|---|---|
-| A | `(STATUS)` |
-| B | `(CUSTOMER_ID)` |
-| C | `(CUSTOMER_ID, STATUS)` |
+| Opción | Índice                   |
+| ------- | ------------------------- |
+| A       | `(STATUS)`              |
+| B       | `(CUSTOMER_ID)`         |
+| C       | `(CUSTOMER_ID, STATUS)` |
 
 ## Reto
 
@@ -136,75 +141,89 @@ Estudiaría primero la opción **B: `(CUSTOMER_ID)`**. `CUSTOMER_ID` es la colum
 
 Como siguiente paso, compararía la opción B con el índice compuesto **`(CUSTOMER_ID, STATUS)`**: este podría reducir la búsqueda directamente a las dos filas coincidentes. La elección final dependería de las mediciones, de las consultas habituales y del coste de mantenimiento.
 
+## Caso práctico 4: regla del prefijo izquierdo
 
-
-## Caso práctico 4.
-
-Dado este índice:
+Considera el siguiente índice compuesto:
 
 ```sql
 CREATE INDEX IDX_TRANSFERS
     ON TRANSFERS (CUSTOMER_ID, STATUS, CREATED_AT);
 ```
 
-Tenemos cuatro consultas:
+Evalúa si cada consulta puede aprovecharlo según la **regla del prefijo izquierdo**:
+
+### Consultas
+
+1. ```sql
+   WHERE CUSTOMER_ID = 12345
+   ```
+2. ```sql
+   WHERE STATUS = 'CANCELLED'
+   ```
+3. ```sql
+   WHERE CUSTOMER_ID = 12345
+     AND STATUS = 'CANCELLED'
+   ```
+4. ```sql
+   WHERE CUSTOMER_ID = 12345
+     AND STATUS = 'CANCELLED'
+     AND CREATED_AT >= DATE '2026-01-01'
+   ```
+
+### Respuestas
+
+| Consulta | ¿Puede aprovechar el índice? | Motivo                                              |
+| -------- | ------------------------------ | --------------------------------------------------- |
+| 1        | Sí                            | Filtra por la primera columna del índice.          |
+| 2        | No                             | No filtra por la primera columna (`CUSTOMER_ID`). |
+| 3        | Sí                            | Filtra por las dos primeras columnas, en orden.     |
+| 4        | Sí                            | Filtra por las tres columnas, en orden.             |
+
+### Razonamiento
+
+El índice está ordenado por `CUSTOMER_ID`, luego por `STATUS` y finalmente por `CREATED_AT`. Por eso, las consultas pueden aprovecharlo cuando sus condiciones empiezan por la primera columna y siguen, si hace falta, con las siguientes.
+
+La consulta 2 filtra solo por `STATUS`, así que no cumple el prefijo izquierdo del índice.
+
+> Que una consulta pueda aprovechar un índice no significa que el optimizador siempre lo elija; la decisión depende del plan y del coste estimado.
+
+# Caso práctico 5: distribución de datos y estadísticas
+
+## Contexto
+
+La tabla `TRANSFERS` contiene 10 millones de registros, distribuidos de la siguiente manera:
+
+| `CUSTOMER_ID` | Registros |
+| --------------- | --------: |
+| `12345`       |   500.000 |
+| `23456`       |       100 |
+| `34567`       |        20 |
+| Otros clientes  | 9.499.880 |
+
+Se ejecutan estas consultas:
+
 ```sql
-Consulta 1
-WHERE CUSTOMER_ID = 12345
+SELECT *
+FROM TRANSFERS
+WHERE CUSTOMER_ID = 12345;
 ```
 
-Consulta 2
 ```sql
-WHERE STATUS = 'CANCELLED'
+SELECT *
+FROM TRANSFERS
+WHERE CUSTOMER_ID = 23456;
 ```
-Consulta 3
-```sql
-WHERE CUSTOMER_ID = 12345
-AND STATUS = 'CANCELLED'
-```
-Consulta 4
-```sql
-WHERE CUSTOMER_ID = 12345
-AND STATUS = 'CANCELLED'
-AND CREATED_AT >= DATE '2026-01-01'
-```
-Ejercicio: Leftmost Prefix Rule
-Selecciona qué ocurriría en cada consulta.
-Consulta 1
 
-Condiciones de la consulta 1
+## Preguntas
 
-- Sí, puede aprovechar el índice --- Respuesta
-- No, no puede aprovecharlo
-- Depende del plan y las condiciones
+- ¿Utilizarías un índice en ambas consultas? ¿Por qué?
+- ¿Por qué son importantes las estadísticas del optimizador?
+- ¿Qué papel pueden desempeñar los histogramas?
 
-Consulta 2
+No, en la primera query utilizaría el TABLE ACCESS FULL, y en la segunda el INDEX RANGE SCAN.
+Básicamente porque el rendimiento que va a perder realizando la querie la primera consulta no tiene sentido al tener una selectividad tan alta, mientras que en la segunda pasa justo lo contrario, la selectividad es baja en comparación ahí sí que interesa que vaya por índice.
 
-Condiciones de la consulta 2
-
-Sí, puede aprovechar el índice
-No, no puede aprovecharlo --- Respuesta
-Depende del plan y las condiciones
-
-Consulta 3
-
-Condiciones de la consulta 3
-
-Sí, puede aprovechar el índice --- Respuesta
-No, no puede aprovecharlo
-Depende del plan y las condiciones
-
-Consulta 4
-
-Condiciones de la consulta 4
-
-Sí, puede aprovechar el índice --- Respuesta
-No, no puede aprovecharlo
-Depende del plan y las condiciones
+Justo por eso es tan importante el optimizer para poder elegir correctamente entre INDEX RANGE SCAN o TABLE ACCESS FULL, ¿cómo sabe el optimizer? Aquí los histogramas ayudan al optimizador a conocer la distribución de los valores y estimar mejor cuántas filas devolverá cada consulta.
 
 
-Explica el razonamiento
 
-Es el ejemplo perfecto para enseñar que el orden del índice importa.
-
-    ON TRANSFERS (CUSTOMER_ID, STATUS, CREATED_AT);
