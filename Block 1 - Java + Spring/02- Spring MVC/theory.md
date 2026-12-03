@@ -116,7 +116,7 @@ Para analizar una petición que no funciona como se espera:
 - Los convertidores y la serialización pueden tener costes relevantes en respuestas grandes.
 - Las respuestas deben medir y limitar el volumen de datos devuelto.
 
-## 9. Interview questions
+## 9. Review questions
 
 - ¿Qué diferencia hay entre `DispatcherServlet`, `HandlerMapping` y `HandlerAdapter`?
 - ¿Qué ocurre durante el procesamiento de una petición en Spring MVC?

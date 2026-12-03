@@ -1,6 +1,6 @@
 # Software Engineering Roadmap
 
-> Hoja de ruta intensiva para consolidar Java, Spring Boot y arquitectura backend, con foco en rendimiento, sistemas distribuidos y preparación para entrevistas senior.
+> Hoja de ruta intensiva para consolidar Java, Spring Boot y arquitectura backend, con foco en rendimiento, sistemas distribuidos .
 
 ---
 
@@ -13,7 +13,7 @@
 | [3](#-bloque-3--seguridad)                           | Seguridad                  | Semana 4    | Diseñar autenticación y autorización modernas     |
 | [4](#-bloque-4--mensajería-y-sistemas-distribuidos) | Mensajería distribuida    | Semanas 5-6 | Diseñar sistemas fiables basados en eventos         |
 | [5](#-bloque-5--ingeniería-de-producción)          | Ingeniería de producción | Semana 7    | Operar, observar y recuperar aplicaciones            |
-| [6](#-bloque-6--entrevistas-senior)                  | Entrevistas senior         | Semana 8    | Defender decisiones técnicas con criterio           |
+| [6](#-bloque-6--diseño-de-sistemas)                  | Diseño de sistemas         | Semana 8    | Diseñar soluciones técnicas y valorar sus trade-offs |
 
 **Duración estimada:** 8 semanas
 
@@ -21,7 +21,7 @@
 
 ## 🧭 Cómo usar este roadmap
 
-Este roadmap no pretende repetir fundamentos que ya están dominados por mi parte, como POO, colecciones, Streams o excepciones. El objetivo es profundizar en el comportamiento real de las tecnologías y practicar la explicación técnica.
+Este roadmap no pretende repetir fundamentos que ya están dominados por mi parte, como POO, colecciones, Streams o excepciones. El objetivo es profundizar en el comportamiento real de las tecnologías, experimentar y documentar decisiones técnicas.
 
 Cada bloque debe combinar:
 
@@ -81,7 +81,7 @@ Cada bloque debe combinar:
 
 **Semanas 2-3 · Prioridad máxima**
 
-Este bloque tiene especial importancia para dominar las preguntas relacionadas con SQL, rendimiento y persistencia realizadas en entrevistas técnicas.
+Este bloque profundiza en SQL, rendimiento y persistencia, con conceptos y ejercicios para analizar problemas reales de acceso a datos.
 
 ### SQL avanzado
 
@@ -304,11 +304,11 @@ El objetivo no es reaprender testing desde cero, sino centrarse en estrategia y 
 
 ---
 
-## 🟡 Bloque 6 — Entrevistas Senior
+## 🟡 Bloque 6 — Diseño de sistemas
 
-**Semana 8 · Preparación de entrevistas reales**
+**Semana 8 · Diseño y evaluación de sistemas**
 
-El objetivo de este bloque es convertir el conocimiento técnico en capacidad de decisión y argumentación.
+El objetivo de este bloque es diseñar soluciones técnicas y evaluar sus ventajas, limitaciones y alternativas.
 
 ### System Design
 
@@ -322,17 +322,17 @@ El objetivo de este bloque es convertir el conocimiento técnico en capacidad de
 - Comunicación síncrona y asíncrona
 - Arquitectura hexagonal y Clean Architecture
 
-### Defensa de decisiones técnicas
+### Análisis de decisiones técnicas
 
-Practica defender decisiones como:
+Analiza decisiones como:
 
-- ¿Por qué Kafka y no RabbitMQ?
-- ¿Por qué Redis y no Caffeine?
-- ¿Por qué microservicios y no un monolito modular?
-- ¿Cuándo utilizarías una transacción distribuida?
-- ¿Cómo evitarías un cuello de botella?
-- ¿Cómo garantizarías la consistencia de los datos?
-- ¿Qué harías ante un fallo parcial de un servicio?
+- Comparar Kafka y RabbitMQ según los requisitos del sistema.
+- Evaluar Redis frente a Caffeine para distintos escenarios de caché.
+- Elegir entre microservicios y un monolito modular.
+- Determinar cuándo se necesita una transacción distribuida.
+- Identificar y resolver posibles cuellos de botella.
+- Elegir cómo garantizar la consistencia de los datos.
+- Diseñar respuestas ante fallos parciales de un servicio.
 
 ---
 
@@ -343,4 +343,4 @@ Practica defender decisiones como:
 - [ ] Bloque 3 — Seguridad
 - [ ] Bloque 4 — Mensajería y sistemas distribuidos
 - [ ] Bloque 5 — Ingeniería de producción
-- [ ] Bloque 6 — Entrevistas Senior
+- [ ] Bloque 6 — Diseño de sistemas

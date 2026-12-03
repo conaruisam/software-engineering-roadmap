@@ -118,7 +118,7 @@ Durante determinadas fases del GC, los hilos tienen que detenerse para permitir 
 | **G1 GC**       | Equilibrio entre throughput y pausas predecibles. Es el predeterminado en muchas configuraciones actuales. |
 | **ZGC**         | Latencia muy baja en heaps grandes.                                                                        |
 
-## 9. Interview questions
+## 9. Review questions
 
 ## 10. References
 

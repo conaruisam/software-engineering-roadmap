@@ -19,6 +19,6 @@ Mi objetivo es que por cada apartado, "más o menos" pueda rellenar la informaci
 
 ## 8. Performance considerations
 
-## 9. Interview questions
+## 9. Review questions
 
 ## 10. References

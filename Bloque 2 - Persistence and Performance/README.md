@@ -2,7 +2,7 @@
 
 **Semanas 2-3 · Prioridad máxima**
 
-Este bloque tiene especial importancia para dominar las preguntas relacionadas con SQL, rendimiento y persistencia realizadas en entrevistas técnicas.
+Este bloque profundiza en SQL, rendimiento y persistencia, con conceptos y ejercicios para analizar problemas reales de acceso a datos.
 
 ### SQL avanzado
 

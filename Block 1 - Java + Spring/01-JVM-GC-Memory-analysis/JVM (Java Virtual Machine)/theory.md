@@ -47,6 +47,6 @@ Es la máquina virtual de Java que ejecuta el código compilado en bytecode. Sus
 
 ## 8. Performance considerations
 
-## 9. Interview questions
+## 9. Review questions
 
 ## 10. References

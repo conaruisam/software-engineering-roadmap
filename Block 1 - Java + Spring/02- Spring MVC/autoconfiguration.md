@@ -388,7 +388,7 @@ El informe puede indicar:
 - `@Value` sirve para propiedades individuales y `@ConfigurationProperties` para grupos estructurados.
 - Excluir una configuración requiere reemplazar correctamente el comportamiento que proporciona.
 
-## Preguntas de entrevista
+## Preguntas de repaso
 
 - ¿Qué hace `@SpringBootApplication`?
 - ¿Qué diferencia hay entre `@SpringBootConfiguration`, `@Configuration` y `@EnableAutoConfiguration`?
