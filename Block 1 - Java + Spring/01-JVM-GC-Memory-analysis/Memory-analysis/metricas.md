@@ -13,7 +13,7 @@
 
 # CASO 1 - Revisión PRO - Pool conexiones BD lleno.
 
-![Metricas ejemplo](assets/metricas.png)
+![metricas](assets/metricas.png)
 
 **¿Qué sospechas inicialmente viendo estos datos?**
 
@@ -65,7 +65,7 @@ Compararla con la anterior, ver si se han añadido dependencias nuevas, hay bucl
 
 # CASO 3 - Revisión caso PRO - Alto uso del heap, GC frecuencia elevada..
 
-![1795959179883](assets/METRICAS_3.png)
+![METRICAS_3](assets/METRICAS_3.png)
 
 **¿Qué hipótesis plantearías inicialmente?**
 
@@ -101,7 +101,7 @@ Revisar si realmente tiene sentido generar esos objetos temporales, y si es así
 
 # CASO 4 - Revisión caso PRO - Alto consumo CPU.
 
-![1795962733781](assets/METRICAS_4.png)**ipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
+![METRICAS_4](assets/METRICAS_4.png)**ipótesis:** ¿Qué sospechas inicialmente y qué descartas provisionalmente?
 
 Lo primero de todo, alarma el gasto de CPU, y el tamaño del heap.
 
@@ -129,13 +129,9 @@ Depende de lo que ocurra, aquí viendo los datos no está del todo claro, pueden
 
 Si hay que atajar un método que está yendo demasiado lento o que está haciendo cosas innecesarias, o que se están rellenando listas de manera innecesaria.
 
-
 # CASO 6 - Revisión caso PRO - Alto consumo CPU.
 
-
-
-![1796164519575](assets/metricas_5.png)
-
+![metricas_5](assets/metricas_5.png)
 
 **¿Qué hipótesis planteas inicialmente?**
 

@@ -338,7 +338,7 @@ Practica defender decisiones como:
 
 ## ✅ Progreso
 
-- [ ] Bloque 1 — Java y Spring Boot
+- [X] Bloque 1 — Java y Spring Boot
 - [ ] Bloque 2 — Persistencia y rendimiento
 - [ ] Bloque 3 — Seguridad
 - [ ] Bloque 4 — Mensajería y sistemas distribuidos
